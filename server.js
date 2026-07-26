@@ -5,7 +5,7 @@ const path = require('path');
 const url = require('url');
 
 const PORT = 60000;
-const HOST = '127.0.0.1'; // Only bind to localhost for nginx proxy
+const HOST = '127.0.0.1';
 const STATIC_DIR = __dirname;
 
 const MIME_TYPES = {
@@ -41,25 +41,20 @@ const server = http.createServer((req, res) => {
     let requestPath = parsedUrl.pathname;
     let filePath;
 
-    // Root path - serve index.html
     if (requestPath === '/') {
         filePath = path.join(STATIC_DIR, 'index.html');
     }
-    // Remove trailing slash for consistency
     else if (requestPath.endsWith('/')) {
         requestPath = requestPath.slice(0, -1);
         filePath = path.join(STATIC_DIR, requestPath + '.html');
     }
-    // If no extension, try .html first
     else if (!path.extname(requestPath)) {
         filePath = path.join(STATIC_DIR, requestPath + '.html');
     }
-    // Otherwise use the direct path
     else {
         filePath = path.join(STATIC_DIR, requestPath);
     }
 
-    // Security: prevent directory traversal
     if (!filePath.startsWith(STATIC_DIR)) {
         res.writeHead(403, { 'Content-Type': 'text/html' });
         res.end('<h1>403 Forbidden</h1>');
@@ -73,7 +68,6 @@ const server = http.createServer((req, res) => {
     fs.readFile(filePath, (err, content) => {
         if (err) {
             if (err.code === 'ENOENT') {
-                // Try 404.html if file not found
                 fs.readFile(path.join(STATIC_DIR, '404.html'), (err404, content404) => {
                     if (err404) {
                         res.writeHead(404, { 'Content-Type': 'text/html' });
@@ -102,14 +96,12 @@ const server = http.createServer((req, res) => {
     });
 });
 
-// Graceful shutdown
 function shutdown() {
     console.log('\nShutting down gracefully...');
     server.close(() => {
         console.log('Server closed.');
         process.exit(0);
     });
-    // Force close after 10 seconds
     setTimeout(() => {
         console.error('Forced shutdown after timeout.');
         process.exit(1);
