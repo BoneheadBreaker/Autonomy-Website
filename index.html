@@ -597,7 +597,7 @@
                 <li><a href="#features">Features</a></li>
                 <li><a href="#how">How It Works</a></li>
                 <!-- <li><a href="https://discord.com/oauth2/authorize?client_id=1481512387419836416" class="nav-cta">Invite Bot</a></li> -->
-                <li><a href="/login" class="nav-cta">Dashboard</a></li>
+                <li><a href="/api/config" id="dashboardLink" class="nav-cta">Dashboard</a></li>
             </ul>
         </nav>
     </div>
@@ -770,6 +770,16 @@
             &copy; 2026 Autonomy. All rights reserved. &nbsp;&middot;&nbsp; <a href="https://discord.com/channels/@me/1529682906924978217" target="_blank" rel="noopener">Made by jereme.dev</a>
         </div>
     </footer>
+
+    <script>
+        // "Dashboard" link: send the user through /login which kicks off the OAuth flow.
+        // After successful auth the server redirects to /dashboard.
+        (function () {
+            const link = document.getElementById('dashboardLink');
+            if (!link) return;
+            link.setAttribute('href', '/login');
+        })();
+    </script>
 
 </body>
 </html>

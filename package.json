@@ -1,6 +1,26 @@
 {
+  "name": "autonomy-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Autonomy Discord bot dashboard with Discord OAuth2 authentication.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
+    "@keyv/sqlite": "^4.0.8",
+    "better-sqlite3": "^13.0.3",
     "express": "^5.2.1",
-    "express-session": "^1.19.0"
+    "express-session": "^1.19.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^6.0.1"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true,
+    "sqlite3@6.0.1": true
   }
 }

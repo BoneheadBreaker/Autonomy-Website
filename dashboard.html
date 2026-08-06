@@ -1564,14 +1564,14 @@
 
             <div class="sidebar-footer">
                 <div class="user-card" id="userCard" onclick="toggleUserPanel()" style="position: relative; cursor: pointer;">
-                    <img class="user-avatar" src="https://cdn.discordapp.com/avatars/999290874460655616/d925a3a3ee9ef3437cd73de28a62181d.webp?size=2048" alt="avatar" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover;">
+                    <img id="userAvatar" class="user-avatar" src="" alt="avatar" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: linear-gradient(135deg, var(--green), var(--green-dark));">
                     <div class="user-info">
-                        <div class="user-name">zombie.clanx</div>
-                        <div class="user-tag">#0000</div>
+                        <div class="user-name" id="userName">Loading...</div>
+                        <div class="user-tag" id="userTag">#0000</div>
                     </div>
                 </div>
                 <div class="user-panel" id="userPanel">
-                    <a href="#" class="user-panel-item" style="color: #ef4444;">
+                    <a href="/auth/logout" class="user-panel-item" style="color: #ef4444;">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
                         Log Out
                     </a>
@@ -1668,7 +1668,7 @@
                             </div>
                         </div>
                     </div>
-                    <a href="http://localhost:0000/invite" class="invite-btn" target="_blank">
+                    <a id="inviteBtn" href="https://discord.com/oauth2/authorize?client_id=1481512387419836416&scope=bot&permissions=1099511627775" class="invite-btn" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                         Invite
                     </a>
@@ -1764,54 +1764,13 @@
                         <p>Manage your connected servers.</p>
                     </div>
 
-                    <div class="server-grid">
-                        <div class="server-card" onclick="selectGuildAndNavigate('Gaming Community', 'G')">
-                            <div class="server-icon">G</div>
-                            <div class="server-info">
-                                <div class="server-name">Gaming Community</div>
-                                <div class="server-members">45.2K members</div>
+                    <div class="server-grid" id="serverGrid">
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <div class="empty-state-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                             </div>
-                            <span class="server-badge active">Active</span>
-                        </div>
-                        <div class="server-card" onclick="selectGuildAndNavigate('Tech Talk', 'T')">
-                            <div class="server-icon">T</div>
-                            <div class="server-info">
-                                <div class="server-name">Tech Talk</div>
-                                <div class="server-members">28.1K members</div>
-                            </div>
-                            <span class="server-badge active">Active</span>
-                        </div>
-                        <div class="server-card" onclick="selectGuildAndNavigate('Music Lovers', 'M')">
-                            <div class="server-icon">M</div>
-                            <div class="server-info">
-                                <div class="server-name">Music Lovers</div>
-                                <div class="server-members">18.7K members</div>
-                            </div>
-                            <span class="server-badge paused">Paused</span>
-                        </div>
-                        <div class="server-card" onclick="selectGuildAndNavigate('Art & Design', 'A')">
-                            <div class="server-icon">A</div>
-                            <div class="server-info">
-                                <div class="server-name">Art & Design</div>
-                                <div class="server-members">12.4K members</div>
-                            </div>
-                            <span class="server-badge active">Active</span>
-                        </div>
-                        <div class="server-card" onclick="selectGuildAndNavigate('Study Group', 'S')">
-                            <div class="server-icon">S</div>
-                            <div class="server-info">
-                                <div class="server-name">Study Group</div>
-                                <div class="server-members">8.9K members</div>
-                            </div>
-                            <span class="server-badge active">Active</span>
-                        </div>
-                        <div class="server-card" onclick="selectGuildAndNavigate('Crypto Hub', 'C')">
-                            <div class="server-icon">C</div>
-                            <div class="server-info">
-                                <div class="server-name">Crypto Hub</div>
-                                <div class="server-members">6.2K members</div>
-                            </div>
-                            <span class="server-badge active">Active</span>
+                            <h3>Loading your servers...</h3>
+                            <p>Fetching your Discord guilds.</p>
                         </div>
                     </div>
                 </div>
@@ -2333,14 +2292,19 @@
 
                     <h2 style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.75rem; margin-top: 1rem;">Modules</h2>
                     <div class="modules-grid">
-                        <div class="module-card enabled">
+                        <div class="module-card" data-module="deleted_messages">
                             <div class="module-header">
-                                <div class="module-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></div>
+                                <div class="module-icon blue">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="3 6 5 6 21 6"/>
+                                        <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                                    </svg>
+                                </div>
                                 <div><div class="module-title">Deleted Messages</div></div>
                             </div>
                             <div class="module-footer">
-                                <span class="module-status enabled">Enabled</span>
-                                <div class="toggle active" onclick="this.classList.toggle('active'); var s = this.previousElementSibling; s.textContent = this.classList.contains('active') ? 'Enabled' : 'Disabled'; s.className = 'module-status ' + (this.classList.contains('active') ? 'enabled' : 'disabled');"></div>
+                                <span class="module-status">Loading...</span>
+                                <div class="toggle"></div>
                             </div>
                         </div>
                         <div class="module-card enabled">
@@ -2545,7 +2509,7 @@
                                 <span class="module-status enabled">Enabled</span>
                                 <div class="toggle active" onclick="this.classList.toggle('active'); var s = this.previousElementSibling; s.textContent = this.classList.contains('active') ? 'Enabled' : 'Disabled'; s.className = 'module-status ' + (this.classList.contains('active') ? 'enabled' : 'disabled');"></div>
                             </div>
-                        </div>
+                        </div>selectedGuild
                         <div class="module-card enabled">
                             <div class="module-header">
                                 <div class="module-icon green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
@@ -2592,86 +2556,7 @@
         </main>
     </div>
 
-    <script>
-        const navItems = document.querySelectorAll('.nav-item[data-page]');
-        const pages = document.querySelectorAll('.page');
-
-        navItems.forEach(item => {
-            item.addEventListener('click', (e) => {
-                e.preventDefault();
-                const pageId = item.dataset.page;
-
-                navItems.forEach(nav => nav.classList.remove('active'));
-                item.classList.add('active');
-
-                pages.forEach(page => {
-                    page.classList.remove('active');
-                    if (page.id === 'page-' + pageId) {
-                        page.classList.add('active');
-                    }
-                });
-            });
-        });
-
-        const guildBtn = document.getElementById('guildBtn');
-        const guildDropdown = document.getElementById('guildDropdown');
-
-        function toggleGuildDropdown() {
-            guildBtn.classList.toggle('open');
-            guildDropdown.classList.toggle('show');
-        }
-
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('.guild-selector')) {
-                guildBtn.classList.remove('open');
-                guildDropdown.classList.remove('show');
-            }
-        });
-
-        function selectGuild(name, icon) {
-            const guildItems = document.querySelectorAll('.guild-dropdown-item');
-            guildItems.forEach(item => item.classList.remove('selected'));
-            event.currentTarget.classList.add('selected');
-
-            document.querySelector('.guild-btn .guild-icon').textContent = icon;
-            document.querySelector('.guild-btn .guild-name').textContent = name;
-
-            guildBtn.classList.remove('open');
-            guildDropdown.classList.remove('show');
-        }
-
-        function selectGuildAndNavigate(name, icon) {
-            selectGuild(name, icon);
-            document.querySelector('[data-page="dashboard"]').click();
-        }
-
-        function navigateTo(page) {
-            document.querySelector(`[data-page="${page}"]`).click();
-        }
-
-        const userCard = document.getElementById('userCard');
-        const userPanel = document.getElementById('userPanel');
-
-        function toggleUserPanel() {
-            userPanel.classList.toggle('show');
-        }
-
-        const notifBtn = document.getElementById('notifBtn');
-        const notifPanel = document.getElementById('notifPanel');
-
-        function toggleNotifications() {
-            notifPanel.classList.toggle('show');
-        }
-
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('#userCard') && !e.target.closest('#userPanel')) {
-                userPanel.classList.remove('show');
-            }
-            if (!e.target.closest('.notifications-wrapper') && !e.target.closest('#notifPanel')) {
-                notifPanel.classList.remove('show');
-            }
-        });
-    </script>
+<script src="dashboard.js"></script>
 
     <footer>
         <div class="footer-bottom">
